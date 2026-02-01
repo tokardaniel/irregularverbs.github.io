@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Irregular Verbs Trainer (10 words)</title>
+    <link rel="stylesheet" href="css/page.css?v=eiCh8koojo" />
+    <script src="js/game.js?v=Fahxo3fahr"></script>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="title">
+                <h1>Irregular Verbs – 10 körös gyakorló</h1>
+                <p>Megjelenik egy ige (infinitive). Írd be: <span class="kbd">Past Simple</span> + <span
+                        class="kbd">Past Participle</span>.</p>
+            </div>
+            <div class="actions">
+                <button id="btnNew" class="primary" type="button">Új játék</button>
+                <button id="btnGiveUp" class="danger" type="button"
+                    title="Visszalépés nélkül befejezi a játékot">Feladom</button>
+            </div>
+        </header>
+
+        <div class="grid">
+            <section class="card verbBox">
+                <div class="badgeRow">
+                    <div class="badge">Kör: <strong id="roundNow">0</strong>/<strong id="roundTotal">10</strong></div>
+                    <div class="badge">Véletlen ige: <strong id="poolSize">0</strong> db</div>
+                    <div class="badge">Eddigi pont: <strong id="scoreNow">0</strong></div>
+                </div>
+
+                <div class="prompt">
+                    <p class="promptLabel">Írd be a két alakot ehhez:</p>
+                    <p class="promptWord" id="promptWord">—</p>
+                    <p class="hint" id="hintLine">Nyomj <span class="kbd">Új játék</span>-ot.</p>
+                </div>
+
+                <form id="answerForm" autocomplete="off">
+                    <label>
+                        Past Simple (V2)
+                        <input id="inpPast" type="text" placeholder="pl. began" disabled />
+                    </label>
+                    <label>
+                        Past Participle (V3)
+                        <input id="inpPart" type="text" placeholder="pl. begun" disabled />
+                    </label>
+                </form>
+
+                <div class="actions">
+                    <button id="btnSubmit" class="primary" type="button" disabled>Beküld (Enter)</button>
+                    <button id="btnSkip" type="button" disabled>Kihagyom</button>
+                    <span class="statusLine" id="statusLine"></span>
+                </div>
+
+                <div class="results card" id="resultsBox">
+                    <h3 class="panelTitle">Eredmény</h3>
+                    <div class="mini" style="margin-bottom:10px;">
+                        <div class="pill">
+                            <div class="k">Sikeres találat</div>
+                            <div class="v" id="finalHits">0</div>
+                        </div>
+                        <div class="pill">
+                            <div class="k">Összes kör</div>
+                            <div class="v" id="finalTotal">10</div>
+                        </div>
+                    </div>
+
+                    <div id="errorsWrap"></div>
+                </div>
+            </section>
+
+            <aside class="card side">
+                <div class="progress">
+                    <h3 class="panelTitle">Haladás</h3>
+                    <div class="bar" aria-label="progress">
+                        <div id="barFill"></div>
+                    </div>
+                    <div class="statusLine" id="progressText">—</div>
+                </div>
+
+                <div>
+                    <h3 class="panelTitle">Szabályok</h3>
+                    <div class="statusLine">
+                        • 10 random ige / játék<br />
+                        • Nem ismétlődik ugyanaz a szó ugyanabban a játékban<br />
+                        • Kis-/nagybetű nem számít<br />
+                        • A végén listázza, mit rontottál el
+                    </div>
+                </div>
+                <div>
+                    <h3 class="panelTitle">Tipp</h3>
+                    <div class="statusLine">
+                        A gyorsaság helyett pontosság. Ha bizonytalan vagy, <span class="kbd">Kihagyom</span>, és a
+                        végén látod a helyes alakokat.
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>
